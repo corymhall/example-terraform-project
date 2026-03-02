@@ -1,8 +1,10 @@
-terraform {
-  backend "s3" {
-    bucket   = ""
-    endpoint = ""
-    key      = "terraform-example/core/terraform.tfstate"
-    region   = "us-east-2"
-  }
+terraform { 
+  cloud { 
+    
+    organization = "mnebot" 
+
+    workspaces { 
+      name = "test" 
+    } 
+  } 
 }
