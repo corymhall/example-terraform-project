@@ -1,0 +1,25 @@
+name: Pre-Commit
+
+on:
+  pull_request:
+    branches:
+      - main
+      - master
+
+env:
+  TERRAFORM_DOCS_VERSION: v0.20.0
+  TFLINT_VERSION: v0.59.1
+  TF_VERSION: 1.14.7
+
+jobs:
+  pre-commit:
+    name: Pre-commit hooks execute
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pre-commit Terraform
+        uses: clowdhaus/terraform-composite-actions/pre-commit@v1.14.0
+        with:
+          terraform-version: ${{ env.TF_VERSION }}
+          tflint-version: ${{ env.TFLINT_VERSION }}
+          terraform-docs-version: ${{ env.TERRAFORM_DOCS_VERSION }}
+          install-hcledit: true
